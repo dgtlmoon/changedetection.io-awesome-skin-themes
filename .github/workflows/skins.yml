@@ -2,7 +2,8 @@ name: Skins
 
 # A pull request: skins.yml and the pictures are checked, each skin is installed into changedetection.io.
 # A push to master: the same, then thumbnails/, skins.json and the list in the README are built and committed.
-# Every day: the same checks, for a skin that a new changedetection.io broke or whose repository is gone.
+# Every day: the same checks, for a skin that a new changedetection.io broke or whose repository is gone,
+# and the same build, which is where a new release of a skin gets its version into the list.
 
 on:
   push:
@@ -65,7 +66,7 @@ jobs:
   build:
     name: Build the README, thumbnails and skins.json
     needs: check
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -33,6 +33,9 @@ within a day.
 | `min_version` | The oldest changedetection.io it works with, `0.71.2` or newer. |
 | `modes` | `[light]`, `[dark]` or `[light, dark]`. |
 
+The version of the skin is not in the entry: for a skin with a package it is read from pypi.org every
+day, a new release shows in the list without a pull request.
+
 The text is shown as it is written: no markdown, no HTML, and none of `< > | [ ] \` or a backtick.
 
 ## The picture

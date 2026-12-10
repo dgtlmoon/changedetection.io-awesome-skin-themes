@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks skins.yml and builds what is made from it: thumbnails/, skins.json and the list in the README.
 
-    python scripts/build.py              # check, then build
+    python scripts/build.py              # check, then build (asks pypi.org for the newest version of each skin)
     python scripts/build.py --check      # check only, writes nothing (what a pull request gets)
     python scripts/build.py --online     # also ask GitHub and PyPI whether each repo and package exists
 
@@ -139,6 +139,17 @@ def exists(url):
         return False
 
 
+def pypi_version(package):
+    """The newest release of a package on pypi.org, None when it cannot be asked or is not a plain version."""
+    request = urllib.request.Request(f'https://pypi.org/pypi/{package}/json', headers={'User-Agent': 'awesome-skin-themes-check'})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            version = json.load(response)['info']['version']
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+        return None
+    return version if isinstance(version, str) and re.fullmatch(r'\d+(\.\d+){0,3}[A-Za-z0-9.]{0,12}', version) else None
+
+
 def sha256(path):
     with open(path, 'rb') as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -176,6 +187,8 @@ def build(skins):
             'pypi': skin.get('pypi'),
             # A package is Python that changedetection.io loads, a skin without one is only files to copy
             'install': f"pip install {skin['pypi']}" if skin.get('pypi') else None,
+            # Of the skin itself, asked from pypi.org at each build (every day). The last known one when PyPI does not answer.
+            'version': (pypi_version(skin['pypi']) or before.get(skin['id'], {}).get('version')) if skin.get('pypi') else None,
         }
         for suffix, key in (('', ''), ('-dark', '_dark')):
             name = f"{skin['id']}{suffix}.png"
@@ -217,7 +230,7 @@ def readme_list(skins):
             pictures += f'<br><a href="{skin["repo"]}"><img src="thumbnails/{skin["id"]}-dark.png" width="320" alt="{skin["name"]}, dark"></a>'
         modes = {('light',): 'Light', ('dark',): 'Dark'}.get(tuple(skin['modes']), 'Light and dark')
         text = [
-            f'**[{skin["name"]}]({skin["repo"]})** by {skin["author"]}',
+            f'**[{skin["name"]}]({skin["repo"]})**' + (f' {skin["version"]}' if skin['version'] else '') + f' by {skin["author"]}',
             skin['description'],
             f'{modes} · changedetection.io {skin["min_version"]} or newer · {skin["license"]}',
             f'`{skin["install"]}`' if skin['install'] else f'Copy its files into the `skins` folder of your datastore, see [its page]({skin["repo"]})',
