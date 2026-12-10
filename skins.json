@@ -14,6 +14,7 @@
         "dark"
       ],
       "pypi": "changedetection.io-skin-bookstyle",
+      "bundled_since": null,
       "install": "pip install changedetection.io-skin-bookstyle",
       "version": "0.1.2",
       "screenshot": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/bookstyle.png",
