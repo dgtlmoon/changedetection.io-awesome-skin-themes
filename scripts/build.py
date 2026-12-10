@@ -30,7 +30,7 @@ SCREENSHOT_MAX_BYTES = 1_500_000
 README_START, README_END = '<!-- skins:start -->', '<!-- skins:end -->'
 
 REQUIRED = ('id', 'name', 'description', 'author', 'repo', 'license', 'min_version', 'modes')
-OPTIONAL = ('pypi', 'bundled_since')
+OPTIONAL = ('pypi', 'included_in_core_since')
 MAX_LENGTH = {'name': 40, 'description': 200, 'author': 80, 'license': 60}
 
 
@@ -88,9 +88,9 @@ def check(skins, online=False):
             problems.append(f'{where}: "min_version" is a changedetection.io version such as 0.71.2')
 
         # Only for a skin that comes with changedetection.io itself: the first release that has it
-        bundled = skin.get('bundled_since')
+        bundled = skin.get('included_in_core_since')
         if bundled is not None and not re.fullmatch(r'\d+\.\d+\.\d+', str(bundled)):
-            problems.append(f'{where}: "bundled_since" is the first changedetection.io version that comes with the skin, such as 0.72.0')
+            problems.append(f'{where}: "included_in_core_since" is the first changedetection.io version that comes with the skin, such as 0.72.0')
 
         modes = skin.get('modes')
         if modes is not None and (not isinstance(modes, list) or not modes or set(modes) - {'light', 'dark'} or len(set(modes)) != len(modes)):
@@ -191,7 +191,7 @@ def build(skins):
             'modes': list(skin['modes']),
             'pypi': skin.get('pypi'),
             # The first changedetection.io that comes with the skin, nothing to install from there on
-            'bundled_since': str(skin['bundled_since']) if skin.get('bundled_since') else None,
+            'included_in_core_since': str(skin['included_in_core_since']) if skin.get('included_in_core_since') else None,
             # A package is Python that changedetection.io loads, a skin without one is only files to copy
             'install': f"pip install {skin['pypi']}" if skin.get('pypi') else None,
             # Of the skin itself, asked from pypi.org at each build (every day). The last known one when PyPI does not answer.
@@ -242,8 +242,8 @@ def readme_list(skins):
             f'{modes} · changedetection.io {skin["min_version"]} or newer · {skin["license"]}',
         ]
         how = f'`{skin["install"]}`' if skin['install'] else f'Copy its files into the `skins` folder of your datastore, see [its page]({skin["repo"]})'
-        if skin['bundled_since']:
-            text.append(f'**Bundled with changedetection.io since {skin["bundled_since"]}**, nothing to install from there on. For an older one: {how}')
+        if skin['included_in_core_since']:
+            text.append(f'**Included in core since changedetection.io {skin["included_in_core_since"]}**, nothing to install from there on. For an older one: {how}')
         else:
             text.append(how)
         rows.append(f'| {pictures} | {"<br><br>".join(text)} |')

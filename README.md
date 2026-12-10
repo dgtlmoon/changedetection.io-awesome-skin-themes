@@ -10,7 +10,7 @@ The same list, with larger pictures, is at [changedetection.io/themes](https://c
 <!-- skins:start -->
 | | |
 |---|---|
-| <a href="https://github.com/dgtlmoon/changedetection.io-skin-bookstyle"><img src="thumbnails/bookstyle.png" width="320" alt="Bookstyle"></a><br><a href="https://github.com/dgtlmoon/changedetection.io-skin-bookstyle"><img src="thumbnails/bookstyle-dark.png" width="320" alt="Bookstyle, dark"></a> | **[Bookstyle](https://github.com/dgtlmoon/changedetection.io-skin-bookstyle)** 0.1.2 by Leigh Morresi and the changedetection.io contributors<br><br>Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text. For lovers of fine print and good books.<br><br>Light and dark · changedetection.io 0.71.2 or newer · Apache-2.0<br><br>`pip install changedetection.io-skin-bookstyle` |
+| <a href="https://github.com/dgtlmoon/changedetection.io-skin-bookstyle"><img src="thumbnails/bookstyle.png" width="320" alt="Bookstyle"></a><br><a href="https://github.com/dgtlmoon/changedetection.io-skin-bookstyle"><img src="thumbnails/bookstyle-dark.png" width="320" alt="Bookstyle, dark"></a> | **[Bookstyle](https://github.com/dgtlmoon/changedetection.io-skin-bookstyle)** 0.1.2 by Leigh Morresi and the changedetection.io contributors<br><br>Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text. For lovers of fine print and good books.<br><br>Light and dark · changedetection.io 0.71.2 or newer · Apache-2.0<br><br>**Included in core since changedetection.io 0.72.2**, nothing to install from there on. For an older one: `pip install changedetection.io-skin-bookstyle` |
 <!-- skins:end -->
 
 ## Using one

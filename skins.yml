@@ -14,3 +14,4 @@ skins:
     license: Apache-2.0
     min_version: 0.71.2
     modes: [light, dark]
+    included_in_core_since: 0.72.2

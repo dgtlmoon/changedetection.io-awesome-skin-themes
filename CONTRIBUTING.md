@@ -32,7 +32,7 @@ within a day.
 | `license` | The licence of the skin, as an SPDX name (`Apache-2.0`, `MIT`, ...). Fonts keep their own. |
 | `min_version` | The oldest changedetection.io it works with, `0.71.2` or newer. |
 | `modes` | `[light]`, `[dark]` or `[light, dark]`. |
-| `bundled_since` | Not for a pull request: set by the maintainers on a skin that comes with changedetection.io itself, to the first release that has it (`0.72.0`). |
+| `included_in_core_since` | Not for a pull request: set by the maintainers on a skin that comes with changedetection.io itself, to the first release that has it (`0.72.0`). |
 
 The version of the skin is not in the entry: for a skin with a package it is read from pypi.org every
 day, a new release shows in the list without a pull request.
