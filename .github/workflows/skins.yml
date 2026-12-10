@@ -1,0 +1,87 @@
+name: Skins
+
+# A pull request: skins.yml and the pictures are checked, each skin is installed into changedetection.io.
+# A push to master: the same, then thumbnails/, skins.json and the list in the README are built and committed.
+# Every day: the same checks, for a skin that a new changedetection.io broke or whose repository is gone.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the list
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      packages: ${{ steps.packages.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml pillow
+      - run: python scripts/build.py --check --online
+      - name: The skins that are a package
+        id: packages
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, yaml
+          skins = yaml.safe_load(open('skins.yml'))['skins']
+          print('packages=' + json.dumps([{'id': s['id'], 'pypi': s['pypi']} for s in skins if s.get('pypi')]))
+          EOF
+
+  install:
+    name: Install ${{ matrix.skin.id }}
+    needs: check
+    if: needs.check.outputs.packages != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        skin: ${{ fromJson(needs.check.outputs.packages) }}
+    steps:
+      - name: changedetection.io offers the skin in Settings
+        env:
+          SKIN_ID: ${{ matrix.skin.id }}
+          SKIN_PACKAGE: ${{ matrix.skin.pypi }}
+        run: |
+          docker run -d --name cdio -p 5000:5000 -e EXTRA_PACKAGES="$SKIN_PACKAGE" dgtlmoon/changedetection.io:latest
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://127.0.0.1:5000/; then echo "up after ${i}s"; break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:5000/settings -o settings.html || { docker logs cdio; exit 1; }
+          grep -q "value=\"$SKIN_ID\"" settings.html || { echo "$SKIN_ID is not offered in Settings"; docker logs cdio 2>&1 | tail -n 60; exit 1; }
+
+  build:
+    name: Build the README, thumbnails and skins.json
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml pillow
+      - run: python scripts/build.py
+      - name: Commit what changed
+        run: |
+          git add README.md skins.json thumbnails
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build the list from skins.yml"
+          git push

@@ -1,0 +1,16 @@
+# The skins of changedetection.io that are listed at https://changedetection.io/themes and in the README.
+#
+# To add yours: add an entry at the end, put its picture at screenshots/<id>.png, and open a pull request.
+# CONTRIBUTING.md says what each line is. The README, thumbnails/ and skins.json are built from this file
+# when the pull request is merged, leave them as they are.
+
+skins:
+  - id: bookstyle
+    name: Bookstyle
+    description: Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text. For lovers of fine print and good books.
+    author: Leigh Morresi and the changedetection.io contributors
+    repo: https://github.com/dgtlmoon/changedetection.io-skin-bookstyle
+    pypi: changedetection.io-skin-bookstyle
+    license: Apache-2.0
+    min_version: 0.71.2
+    modes: [light, dark]

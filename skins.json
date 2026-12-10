@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "skins": [
+    {
+      "id": "bookstyle",
+      "name": "Bookstyle",
+      "description": "Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text. For lovers of fine print and good books.",
+      "author": "Leigh Morresi and the changedetection.io contributors",
+      "repo": "https://github.com/dgtlmoon/changedetection.io-skin-bookstyle",
+      "license": "Apache-2.0",
+      "min_version": "0.71.2",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "pypi": "changedetection.io-skin-bookstyle",
+      "install": "pip install changedetection.io-skin-bookstyle",
+      "screenshot": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/bookstyle.png",
+      "screenshot_sha256": "a25aabbf4d336b19a8b05a5d1aa7edc57548d64b10c68509d89e3040c21d90ff",
+      "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/thumbnails/bookstyle.png",
+      "screenshot_dark": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/bookstyle-dark.png",
+      "screenshot_dark_sha256": "3030d7a72928417a7156a21787b33667b145e76f234a567a7930060a2eddfc79",
+      "thumbnail_dark": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/thumbnails/bookstyle-dark.png"
+    }
+  ]
+}
