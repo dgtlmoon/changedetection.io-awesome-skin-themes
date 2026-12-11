@@ -18,7 +18,7 @@ skins:
 
   - id: catppuccin-mocha
     name: Catppuccin Mocha
-    description: Soothing pastels from the Catppuccin palette. Mocha, the darkest flavour, in dark mode and Latte in light mode.
+    description: Soothing pastels from the Catppuccin palette. Mocha in dark mode, the darkest background and the strongest contrast of the three. Latte in light mode.
     author: Leigh Morresi and the changedetection.io contributors, colours by Catppuccin
     repo: https://github.com/dgtlmoon/changedetection.io-skin-catppuccin
     pypi: changedetection.io-skin-catppuccin
@@ -29,7 +29,7 @@ skins:
 
   - id: catppuccin-macchiato
     name: Catppuccin Macchiato
-    description: Soothing pastels from the Catppuccin palette. Macchiato, gentle and in the middle, in dark mode and Latte in light mode.
+    description: Soothing pastels from the Catppuccin palette. Macchiato in dark mode, a step lighter than Mocha with a medium contrast. Latte in light mode.
     author: Leigh Morresi and the changedetection.io contributors, colours by Catppuccin
     repo: https://github.com/dgtlmoon/changedetection.io-skin-catppuccin
     pypi: changedetection.io-skin-catppuccin
@@ -40,7 +40,7 @@ skins:
 
   - id: catppuccin-frappe
     name: Catppuccin Frappé
-    description: Soothing pastels from the Catppuccin palette. Frappé, the lightest of the dark flavours, in dark mode and Latte in light mode.
+    description: Soothing pastels from the Catppuccin palette. Frappé in dark mode, the lightest background and the softest contrast of the three. Latte in light mode.
     author: Leigh Morresi and the changedetection.io contributors, colours by Catppuccin
     repo: https://github.com/dgtlmoon/changedetection.io-skin-catppuccin
     pypi: changedetection.io-skin-catppuccin
