@@ -56,7 +56,7 @@
       "pypi": "changedetection.io-skin-catppuccin",
       "included_in_core_since": "0.72.2",
       "install": "pip install changedetection.io-skin-catppuccin",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "screenshot": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/catppuccin-mocha.png",
       "screenshot_sha256": "0be29786a931a9f8b46ef52a8f3a19824a57beb638740b077d47f4860741a6b5",
       "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/thumbnails/catppuccin-mocha.png",
