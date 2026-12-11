@@ -24,7 +24,7 @@ skins:
     author: Leigh Morresi and the changedetection.io contributors, colours by Catppuccin
     repo: https://github.com/dgtlmoon/changedetection.io-skin-catppuccin
     pypi: changedetection.io-skin-catppuccin
-    license: Apache-2.0
+    license: MIT
     min_version: 0.71.2
     modes: [light, dark]
     included_in_core_since: 0.72.2
