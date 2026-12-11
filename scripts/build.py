@@ -33,6 +33,31 @@ REQUIRED = ('id', 'name', 'description', 'author', 'repo', 'license', 'min_versi
 OPTIONAL = ('pypi', 'included_in_core_since')
 MAX_LENGTH = {'name': 40, 'description': 200, 'author': 80, 'license': 60}
 
+# The one piece of markup a description may have: a link, written [its words](https://its.address). Nothing
+# else of markdown is read. What leaves here is never markup: skins.json gets the words and the address as
+# separate values ("description_parts"), whoever shows them writes the link itself.
+DESCRIPTION_LINK_RE = re.compile(r'\[([^\[\]()]+)\]\(([^()\s]*)\)')
+LINK_ADDRESS_RE = re.compile(r'https://[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(/[A-Za-z0-9._~/?#=&%+:@,;-]*)?')
+MAX_LINK_ADDRESS, MAX_LINKS = 200, 3
+
+
+def description_parts(description):
+    """A description as its parts in order, [{'text': ...}, {'text': ..., 'url': ...}, ...]: a part with a 'url' is a link."""
+    parts, at = [], 0
+    for link in DESCRIPTION_LINK_RE.finditer(description):
+        if link.start() > at:
+            parts.append({'text': description[at:link.start()]})
+        parts.append({'text': link.group(1), 'url': link.group(2)})
+        at = link.end()
+    if at < len(description):
+        parts.append({'text': description[at:]})
+    return parts
+
+
+def plain_description(description):
+    """The description as it reads, its links as their words alone."""
+    return ''.join(part['text'] for part in description_parts(description))
+
 
 def check(skins, online=False):
     """Every problem found, as a list of sentences. Empty when the file is fine."""
@@ -61,8 +86,19 @@ def check(skins, online=False):
                 continue
             if not isinstance(value, str):
                 problems.append(f'{where}: "{key}" has to be text (quote it)')
-            elif re.search(r'[<>|`\[\]\n\r\\]', value):
-                problems.append(f'{where}: "{key}" has a character that is not allowed (< > | ` [ ] \\ or a line break)')
+                continue
+            if key == 'description':
+                # Its links are checked by themselves, what is left has to be as plain as the other texts
+                links = [part for part in description_parts(value) if 'url' in part]
+                for link in links:
+                    if len(link['url']) > MAX_LINK_ADDRESS or not LINK_ADDRESS_RE.fullmatch(link['url']):
+                        problems.append(f'{where}: "description" links to "{link["url"]}", which is not a plain https:// address')
+                if len(links) > MAX_LINKS:
+                    problems.append(f'{where}: "description" has more than {MAX_LINKS} links')
+                value = plain_description(value)
+            if re.search(r'[<>|`\[\]\n\r\\]', value):
+                problems.append(f'{where}: "{key}" has a character that is not allowed (< > | ` [ ] \\ or a line break)'
+                                + (', a link is written [its words](https://its.address)' if key == 'description' else ''))
             elif len(value) > MAX_LENGTH[key]:
                 problems.append(f'{where}: "{key}" is longer than {MAX_LENGTH[key]} characters')
 
@@ -183,7 +219,9 @@ def build(skins):
         entry = {
             'id': skin['id'],
             'name': skin['name'],
-            'description': skin['description'],
+            # As it reads, for whoever shows plain text. The same with its links apart, for whoever can show a link
+            'description': plain_description(skin['description']),
+            'description_parts': description_parts(skin['description']),
             'author': skin['author'],
             'repo': skin['repo'],
             'license': skin['license'],
@@ -238,7 +276,7 @@ def readme_list(skins):
         modes = {('light',): 'Light', ('dark',): 'Dark'}.get(tuple(skin['modes']), 'Light and dark')
         text = [
             f'**[{skin["name"]}]({skin["repo"]})**' + (f' {skin["version"]}' if skin['version'] else '') + f' by {skin["author"]}',
-            skin['description'],
+            ''.join(f'[{part["text"]}]({part["url"]})' if 'url' in part else part['text'] for part in skin['description_parts']),
             f'{modes} · changedetection.io {skin["min_version"]} or newer · {skin["license"]}',
         ]
         how = f'`{skin["install"]}`' if skin['install'] else f'Copy its files into the `skins` folder of your datastore, see [its page]({skin["repo"]})'

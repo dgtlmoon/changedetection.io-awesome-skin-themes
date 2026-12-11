@@ -25,7 +25,7 @@ within a day.
 |---|---|
 | `id` | The `id` of the skin, as in the name of its `.yml` file. 2 to 40 of `a-z`, `0-9` and `-`. |
 | `name` | Its name, 40 characters at most. |
-| `description` | One line, 200 characters at most. |
+| `description` | One line, 200 characters at most. It may have up to three links, see below. |
 | `author` | Who made it, 80 characters at most. |
 | `repo` | Its repository, on github.com, gitlab.com or codeberg.org. It has to be public. |
 | `pypi` | The name of its package on pypi.org. Leave the line out for a skin that is only files to copy. |
@@ -38,6 +38,9 @@ The version of the skin is not in the entry: for a skin with a package it is rea
 day, a new release shows in the list without a pull request.
 
 The text is shown as it is written: no markdown, no HTML, and none of `< > | [ ] \` or a backtick.
+
+The one exception is a link in the `description`, written `[its words](https://its.address)`: an `https://`
+address, 200 characters at most. Its words count towards the 200 characters, its address does not.
 
 ## The picture
 
