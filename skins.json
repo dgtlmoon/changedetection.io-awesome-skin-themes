@@ -5,6 +5,11 @@
       "id": "bookstyle",
       "name": "Bookstyle",
       "description": "Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text. For lovers of fine print and good books.",
+      "description_parts": [
+        {
+          "text": "Quiet paper and ink with one gold accent. Newsreader headings, Hanken Grotesk text. For lovers of fine print and good books."
+        }
+      ],
       "author": "Leigh Morresi and the changedetection.io contributors",
       "repo": "https://github.com/dgtlmoon/changedetection.io-skin-bookstyle",
       "license": "Apache-2.0",
@@ -28,6 +33,18 @@
       "id": "catppuccin-mocha",
       "name": "Catppuccin",
       "description": "Soothing pastels from the Catppuccin palette, as three skins that differ in the contrast of their dark mode, Mocha the strongest, then Macchiato, then Frappé the softest. Latte in light mode.",
+      "description_parts": [
+        {
+          "text": "Soothing pastels from the "
+        },
+        {
+          "text": "Catppuccin palette",
+          "url": "https://catppuccin.com/palette"
+        },
+        {
+          "text": ", as three skins that differ in the contrast of their dark mode, Mocha the strongest, then Macchiato, then Frappé the softest. Latte in light mode."
+        }
+      ],
       "author": "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin",
       "repo": "https://github.com/dgtlmoon/changedetection.io-skin-catppuccin",
       "license": "Apache-2.0",
