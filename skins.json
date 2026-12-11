@@ -26,8 +26,8 @@
     },
     {
       "id": "catppuccin-mocha",
-      "name": "Catppuccin Mocha",
-      "description": "Soothing pastels from the Catppuccin palette. Mocha, the darkest flavour, in dark mode and Latte in light mode.",
+      "name": "Catppuccin",
+      "description": "Soothing pastels from the Catppuccin palette, as three skins that differ in the contrast of their dark mode, Mocha the strongest, then Macchiato, then Frappé the softest. Latte in light mode.",
       "author": "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin",
       "repo": "https://github.com/dgtlmoon/changedetection.io-skin-catppuccin",
       "license": "Apache-2.0",
@@ -46,46 +46,6 @@
       "screenshot_dark": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/catppuccin-mocha-dark.png",
       "screenshot_dark_sha256": "692f7f8d942eebe94f36fba90b8a863adc6047765c41c606fc2802ba13f2e396",
       "thumbnail_dark": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/thumbnails/catppuccin-mocha-dark.png"
-    },
-    {
-      "id": "catppuccin-macchiato",
-      "name": "Catppuccin Macchiato",
-      "description": "Soothing pastels from the Catppuccin palette. Macchiato, gentle and in the middle, in dark mode and Latte in light mode.",
-      "author": "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin",
-      "repo": "https://github.com/dgtlmoon/changedetection.io-skin-catppuccin",
-      "license": "Apache-2.0",
-      "min_version": "0.71.2",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "pypi": "changedetection.io-skin-catppuccin",
-      "included_in_core_since": "0.72.2",
-      "install": "pip install changedetection.io-skin-catppuccin",
-      "version": "0.1.0",
-      "screenshot": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/catppuccin-macchiato.png",
-      "screenshot_sha256": "be5b5d6c677954716bf8346421ba9565b888fd3f863996a775526f87f0e7e206",
-      "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/thumbnails/catppuccin-macchiato.png"
-    },
-    {
-      "id": "catppuccin-frappe",
-      "name": "Catppuccin Frappé",
-      "description": "Soothing pastels from the Catppuccin palette. Frappé, the lightest of the dark flavours, in dark mode and Latte in light mode.",
-      "author": "Leigh Morresi and the changedetection.io contributors, colours by Catppuccin",
-      "repo": "https://github.com/dgtlmoon/changedetection.io-skin-catppuccin",
-      "license": "Apache-2.0",
-      "min_version": "0.71.2",
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "pypi": "changedetection.io-skin-catppuccin",
-      "included_in_core_since": "0.72.2",
-      "install": "pip install changedetection.io-skin-catppuccin",
-      "version": "0.1.0",
-      "screenshot": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/screenshots/catppuccin-frappe.png",
-      "screenshot_sha256": "85957f2a665224553d04aa4b96ae22f5d73ebaded25925d8cafb130b53e1aeaa",
-      "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-skin-themes/master/thumbnails/catppuccin-frappe.png"
     }
   ]
 }
